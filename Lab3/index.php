@@ -138,7 +138,7 @@ $accessories = [
     </section>
 
     <section class="container mt-5 mb-5">
-        <?php showProductTable($accessories, "Danh sách Loại C2") ?>
+        <?php showProductTable($accessories, "Danh sách Loại C2", "VNĐ", 2) ?>
     </section>
     
     <div class="container mt-5 mb-5">

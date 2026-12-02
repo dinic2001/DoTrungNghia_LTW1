@@ -1,8 +1,8 @@
 <?php
 
-function formatPrice($price, $currency = "đ")
+function formatPrice($price, $currency = "đ", $decimals = 0)
 {
-    return number_format($price, 0, ",", ".") . "$currency";
+    return number_format($price, $decimals, ",", ".") . "$currency";
 }
 
 function getTotalQuantity($products)
@@ -25,7 +25,7 @@ function getTotalPrice($products)
     return $total;
 }
 
-function showProductTable($products, $tableTitle)
+function showProductTable($products, $tableTitle, $currency = "đ", $decimals = 0)
 {
     echo "<h3 class='mt-4 mb-3'>$tableTitle</h3>";
     echo "<table class='table table-bordered table-hover table-striped align-middle'>";
@@ -47,7 +47,7 @@ function showProductTable($products, $tableTitle)
         echo "<td>{$product['id']}</td>";
         echo "<td>{$product['proname']}</td>";
         echo "<td class='text-center'>{$product['quantity']}</td>";
-        echo "<td class='text-end'>" . formatPrice($product['price']) . "</td>";
+        echo "<td class='text-end'>" . formatPrice($product['price'], $currency, $decimals) . "</td>";
         echo "</tr>";
     }
     echo "
