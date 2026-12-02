@@ -24,3 +24,18 @@
 - Tách biệt phần xử lý logic và phần giao diện hiển thị giúp mã nguồn gọn gàng.
 - Dễ dàng nhúng (include/require) và tái sử dụng ở nhiều trang khác nhau mà không cần viết lại.
 - Thuận tiện nâng cấp, chỉnh sửa tập trung tại một nơi duy nhất.
+
+7. Khi nào nên sử dụng Function, khi nào nên sử dụng Class và Object?
+- Nên dùng Function: Khi xử lý các tác vụ độc lập, tính toán nhỏ lẻ, định dạng dữ liệu hoặc các hàm tiện ích dùng chung không cần lưu giữ trạng thái.
+- Nên dùng Class và Object: Khi mô hình hóa các thực thể thực tế có nhiều thuộc tính đi kèm hành vi riêng biệt, cần quản lý trạng thái và mở rộng hệ thống lớn.
+
+8. Ý nghĩa của từ khóa $this trong lớp
+$this là biến giả đại diện cho chính đối tượng hiện tại đang gọi phương thức hoặc truy cập thuộc tính bên trong lớp.
+
+9. Ý nghĩa của toán tử mũi tên (->)
+Toán tử -> dùng để truy cập thuộc tính hoặc gọi phương thức của một đối tượng.
+
+10. Lợi ích của việc tái sử dụng phương thức trong OOP
+- Tránh lặp lại mã nguồn: Viết logic một lần và gọi lại ở nhiều nơi khác nhau.
+- Dễ bảo trì và nâng cấp: Khi công thức thay đổi, chỉ cần sửa ở một phương thức duy nhất, mọi phương thức phụ thuộc sẽ tự động cập nhật theo.
+- Giảm thiểu sai sót: Đảm bảo tính nhất quán dữ liệu trong toàn bộ chương trình.
