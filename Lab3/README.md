@@ -39,3 +39,16 @@ Toán tử -> dùng để truy cập thuộc tính hoặc gọi phương thức 
 - Tránh lặp lại mã nguồn: Viết logic một lần và gọi lại ở nhiều nơi khác nhau.
 - Dễ bảo trì và nâng cấp: Khi công thức thay đổi, chỉ cần sửa ở một phương thức duy nhất, mọi phương thức phụ thuộc sẽ tự động cập nhật theo.
 - Giảm thiểu sai sót: Đảm bảo tính nhất quán dữ liệu trong toàn bộ chương trình.
+
+11. Cách thức truyền dữ liệu & Vị trí dữ liệu
+- GET:  Dữ liệu được nối trực tiếp vào  URL (Query String)  dưới dạng cặp `key=value` sau dấu `?`. Dữ liệu hiển thị công khai trên thanh địa chỉ, bị giới hạn độ dài và có thể lưu trong lịch sử trình duyệt/cache.
+- POST:  Dữ liệu được đóng gói và gửi ngầm bên trong  Request Body  của gói tin HTTP. Dữ liệu không hiển thị trên URL, không bị giới hạn dung lượng và bảo mật hơn khi truyền thông tin nhạy cảm.
+
+12. Các trường hợp nên sử dụng
+- Dùng GET khi: 
+  + Lấy/truy xuất dữ liệu từ server mà không làm thay đổi trạng thái hệ thống (xem danh sách, đọc bài viết).
+  + Tìm kiếm, lọc dữ liệu hoặc phân trang.
+- Dùng POST khi: 
+  + Gửi dữ liệu nhạy cảm (đăng nhập, mật khẩu, thông tin cá nhân).
+  + Tạo mới hoặc thay đổi dữ liệu trên server (đăng ký tài khoản, thêm sản phẩm, gửi form liên hệ).
+  + Gửi dữ liệu có dung lượng lớn hoặc tải tệp tin (upload hình ảnh, tài liệu).
