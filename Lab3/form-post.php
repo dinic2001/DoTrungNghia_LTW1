@@ -1,13 +1,39 @@
 <?php require __DIR__ . "/includes/header.php" ?>
 
 <?php
-if (isset($_POST['fullname'])) {
-    $fullname = $_POST['fullname'] ?? '';
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $fullname = trim($_POST['fullname'] ?? '');
     $age = $_POST['age'] ?? '';
-    $email = $_POST['email'] ?? '';
+    $email = trim($_POST['email'] ?? '');
     $gender = $_POST['gender'] ?? '';
-    $mclass = $_POST['mclass'] ?? '';
     $genderText = ($gender == "1") ? "Nam" : (($gender == "2") ? "Nữ" : "Khác");
+    $mclass = $_POST['mclass'] ?? '';
+    // Kiểm tra
+    if (empty($fullname)) {
+        $errors['fullname'] = "Họ và tên không được để trống.";
+    } elseif (mb_strlen($fullname) < 5) {
+        $errors['fullname'] = "Họ và tên phải có ít nhất 5 ký tự.";
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Email không hợp lệ.";
+    }
+
+    if (!filter_var($age, FILTER_VALIDATE_INT) || $age < 18 || $age > 60) {
+        $errors['age'] = "Tuổi phải là số nguyên từ 18 đến 60.";
+    }
+
+    $validGenders = ['1', '2'];
+    if (empty($gender) || !in_array($gender, $validGenders, true)) {
+        $errors['gender'] = "Vui lòng chọn giới tính hợp lệ.";
+    }
+
+    $validClasses = ['CCQ2511C', 'CCQ2511D'];
+    if (empty($mclass) || !in_array($mclass, $validClasses, true)) {
+        $errors['mclass'] = "Vui lòng chọn lớp hợp lệ.";
+    }
 }
 ?>
 
@@ -58,39 +84,48 @@ if (isset($_POST['fullname'])) {
                 </button>
             </div>
         </form>
+        <?php if ($_SERVER['REQUEST_METHOD'] == 'POST'): ?>
+            <?php if (count($errors) > 0): ?>
+                <div class="alert alert-danger mt-3">
+                    <ul class="mb-0">
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= htmlspecialchars($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php else: ?>
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        Thông tin đã nhập
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Họ và tên</th>
+                                <td><?= htmlspecialchars($fullname) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Tuổi</th>
+                                <td><?= htmlspecialchars($age) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td><?= htmlspecialchars($email) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Giới tính</th>
+                                <td><?= htmlspecialchars($genderText) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Lớp</th>
+                                <td><?= htmlspecialchars($mclass) ?></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div><?php endif; ?>
+            </div><?php endif; ?>
     </section>
 </main>
 
-<?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-    <div class="card mt-4">
-        <div class="card-header bg-primary text-white">
-            Thông tin đã nhập
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <tr>
-                    <th>Họ và tên</th>
-                    <td><?= htmlspecialchars($fullname) ?></td>
-                </tr>
-                <tr>
-                    <th>Tuổi</th>
-                    <td><?= htmlspecialchars($age) ?></td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td><?= htmlspecialchars($email) ?></td>
-                </tr>
-                <tr>
-                    <th>Giới tính</th>
-                    <td><?= htmlspecialchars($genderText) ?></td>
-                </tr>
-                <tr>
-                    <th>Lớp</th>
-                    <td><?= htmlspecialchars($mclass) ?></td>
-                </tr>
-            </table>
-        </div>
-    </div>
-<?php endif; ?>
 
 <?php require __DIR__ . "/includes/footer.php" ?>
