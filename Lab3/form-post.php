@@ -127,5 +127,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </section>
 </main>
 
-
 <?php require __DIR__ . "/includes/footer.php" ?>
