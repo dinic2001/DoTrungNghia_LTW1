@@ -18,6 +18,7 @@ $fullname = '';
 $gender  = '';
 $mclass  = '';
 $errors  = [];
+$results = [];
 
 $validGenders = ['1', '2'];
 $validClasses = ['CCQ2511C', 'CCQ2511D'];
@@ -37,13 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = "Giá trị lớp học không hợp lệ.";
     }
 
-    if (empty($errors)) {
-        $results = []; 
+    if (empty($errors)) { 
 
         foreach ($students as $sv) {
             $isMatch = true;
 
-            if ($fullname !== '' && $sv['fullname'] == $fullname) {
+            if ($fullname !== '' && stripos($sv['fullname'], $fullname) ===false ) {
                 $isMatch = false;
             }
             
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="mb-3">
                     <label for="mclass" class="form-label">Lớp</label>
                     <select class="form-select" id="mclass" name="mclass">
-                        <option value="" selected disabled>-- Chọn lớp --</option>
+                        <option value="" selected >-- Chọn All lớp --</option>
                         <option value="CCQ2511C">CCQ2511C</option>
                         <option value="CCQ2511D">CCQ2511D</option>
                     </select>
