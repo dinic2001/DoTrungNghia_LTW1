@@ -34,4 +34,26 @@ class StudentDAO
         }
         return $students;
     }
+    public function getById(int $id)
+    {
+        $sql = "SELECT * FROM students WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute(); // thực thi
+        // lấy kết quả
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        if (!$row) {
+            return null;
+        }
+        $student = new Student(
+            $row["studentcode"],
+            $row["fullname"],
+            $row["phone"],
+            $row["gender"]
+        );
+        $student->id = $row["id"];
+        $student->createdAt = $row["created_at"];
+        return $student;
+    }
 }

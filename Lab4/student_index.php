@@ -33,7 +33,8 @@ require_once __DIR__ . "/includes/header.php";
                         <td><?= $student->phone; ?></td>
                         <td><?= $student->gender; ?></td>
                         <td>
-                            <a href="#" class="btn btn-info btn-sm">
+                            <a href="student_detail.php?id=<?= $student->id; ?>"
+                                class="btn btn-info btn-sm">
                                 Chi tiết
                             </a>
                             <a href="# " class="btn btn-warning btn-sm">
