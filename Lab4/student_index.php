@@ -9,7 +9,7 @@ require_once __DIR__ . "/includes/header.php";
     <section class="mb-5">
         <div class="d-flex justify-content-between mb-3">
             <h4>Danh sách sinh viên</h4>
-            <a href="#" class="btn btn-primary">
+            <a href="student_add.php" class="btn btn-primary">
                 Thêm sinh viên
             </a>
         </div>

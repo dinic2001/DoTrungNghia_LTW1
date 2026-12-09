@@ -34,13 +34,13 @@ class StudentDAO
         }
         return $students;
     }
+    
     public function getById(int $id)
     {
         $sql = "SELECT * FROM students WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $id);
-        $stmt->execute(); // thực thi
-        // lấy kết quả
+        $stmt->execute();
         $result = $stmt->get_result();
         $row = $result->fetch_assoc();
         if (!$row) {
@@ -55,5 +55,19 @@ class StudentDAO
         $student->id = $row["id"];
         $student->createdAt = $row["created_at"];
         return $student;
+    }
+
+    public function insert(Student $student)
+    {
+        $sql = "INSERT INTO students(studentcode, fullname, phone, gender) VALUES (?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param(
+            "ssss",
+            $student->studentCode,
+            $student->fullName,
+            $student->phone,
+            $student->gender
+        );
+        return $stmt->execute();
     }
 }
