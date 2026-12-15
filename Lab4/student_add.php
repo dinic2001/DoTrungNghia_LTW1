@@ -82,19 +82,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </label>
             </div>
         </div>
-        <button class="btn btn-primary">
+        <div class="mb-3">
+            <button class="btn btn-primary">
             Lưu
         </button>
         <a href="student_index.php"
             class="btn btn-secondary">
             Quay lại
         </a>
+        </div>
     </form>
 </div>
-?>
-
-
-
 
 <?php
 require_once __DIR__ . "/includes/footer.php";

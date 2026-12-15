@@ -37,12 +37,14 @@ require_once __DIR__ . "/includes/header.php";
                                 class="btn btn-info btn-sm">
                                 Chi tiết
                             </a>
-                            <a href="# " class="btn btn-warning btn-sm">
+                            <a href="student_edit.php?id=<?= $student->id; ?>"
+                                class="btn btn-warning btn-sm">
                                 Sửa
                             </a>
-                            <a href="# " class="btn btn-danger btn-sm">
-                                Xóa
-                            </a>
+                            <form method="POST" action="student_delete.php" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sinh viên này không?');">
+                                <input type="hidden" name="id" value="<?= $student->id ?>">
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
                         </td>
                     </tr>
                 <?php } ?>
