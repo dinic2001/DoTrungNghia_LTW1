@@ -1,4 +1,4 @@
-<footer class="bg-dark text-white pt-5 pb-4">
+<footer class="bg-dark text-white pt-5 pb-4 mt-auto">
         <div class="container">
             <div class="row">
                 <!-- Cột 1: Website PHP -->
